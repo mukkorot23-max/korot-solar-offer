@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOROT સોલાર ઓફર</title>
+<style>body{font-family:sans-serif;background:#fff8e1;margin:0;padding:12px} .head{background:linear-gradient(#ffb300,#ff6f00);text-align:center;padding:20px;border-radius:16px;color:#222} .big{font-size:30px;font-weight:bold} .card{background:#fff;border-radius:16px;padding:16px;margin:14px 0} label{font-weight:bold;font-size:19px;display:block;margin:14px 0 8px} input,select{width:100%;box-sizing:border-box;padding:14px;font-size:19px;border:2px solid #ffcc80;border-radius:12px;background:#fff} .opts{display:flex;flex-wrap:wrap;gap:8px} .opts button{flex:1 1 30%;padding:14px 6px;font-size:18px;border:2px solid #ff9800;background:#fff;border-radius:12px} .opts button.sel{background:#ff9800;color:#fff;font-weight:bold} .submit{width:100%;padding:20px;font-size:24px;font-weight:bold;background:#25d366;color:#fff;border:0;border-radius:16px} .ch{background:#222;color:#ffe082;text-align:center;padding:12px;border-radius:12px;font-size:20px;font-weight:bold;margin-top:10px}</style></head><body>
+<div class="head"><div style="font-size:24px;font-weight:bold">🎁 ખાસ ઓફર, 31 તારીખ સુધી જ 🎁</div><div class="big">3 ગ્રાહક લાવો<br>1 CCTV કેમેરો ફ્રી 📹</div><div>માત્ર પહેલા 11 મેમ્બર માટે જ, વહેલા તે પહેલા</div><div class="ch" id="chShow"></div></div>
+<div class="card"><h2>કોની ચેનલથી આવ્યા?</h2><div class="opts" id="channel"></div>
+<label>લાવનારનું પૂરું નામ *</label><input id="rname">
+<label>લાવનારનો WhatsApp નંબર *</label><input id="rmob" type="tel" maxlength="10">
+<label>લાવનારનું ગામ</label><input id="rvil"><label>સરનામું</label><input id="radd"></div>
+<div id="custs"></div>
+<div class="card">નોંધ: સોલાર ફિટિંગ થાય ત્યારે જ કેમેરો મળશે. ડોક્યુમેન્ટ વેરિફિકેશન પાસ થશે તો જ સબસિડી અને ઓફર મળશે. ડોક્યુમેન્ટ ચેક પછી જ લીડ ગણાશે.</div>
+<button class="submit" style="background:#ff6f00;margin-bottom:12px" onclick="saveOnly()">1) 💾 પહેલા સેવ કરો</button>
+<button class="submit" onclick="send()">2) WhatsApp પર મોકલો</button>
+<div class="card" id="savedList"></div>
+<p style="text-align:center"><b>KOROT MARKETING<br>મુકેશ કુમાર - 88281 58480</b></p>
+<script>
+let channel='મુકેશભાઈ'; const chMap={mukesh:'મુકેશભાઈ',pravin:'પ્રવિણભાઈ',dilip:'દિલીપભાઈ',vas:'વસભાઈ'};
+let q=new URLSearchParams(location.search).get('channel'); if(chMap[q])channel=chMap[q];
+Object.values(chMap).forEach(n=>{let b=document.createElement('button');b.textContent=n;if(n==channel)b.className='sel';b.onclick=()=>{channel=n;document.querySelectorAll('#channel button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');show()};document.getElementById('channel').appendChild(b)});
+function show(){document.getElementById('chShow').textContent='આ ફોર્મ: '+channel+'ની ચેનલ'} show();
+const tal={ 'મહેસાણા':['ખેરાલુ','વડનગર','વિસનગર','મહેસાણા','ઊંઝા','કડી','બેચરાજી','સતલાસણા','જોટાણા'],'પાટણ':['પાટણ','સિદ્ધપુર','ચાણસ્મા','હારીજ','રાધનપુર','સમી','શંખેશ્વર','સરસ્વતી','સાંતલપુર'],'બનાસકાંઠા':['પાલનપુર','ડીસા','થરાદ','દાંતા','અમીરગઢ','વડગામ','ધાનેરા','દિયોદર','ભાભર','કાંકરેજ','લાખણી','સુઈગામ'],'સાબરકાંઠા':['હિંમતનગર','ઇડર','ખેડબ્રહ્મા','પ્રાંતિજ','તલોદ','વડાલી','વિજયનગર','પોશીના'],'ગાંધીનગર':['ગાંધીનગર','કલોલ','માણસા','દહેગામ'],'અમદાવાદ':['અમદાવાદ','સાણંદ','બાવળા','ધોળકા','વિરમગામ'],'અન્ય':['અન્ય']};
+let sel={};
+for(let i=1;i<=3;i++){let d=document.createElement('div');d.className='card';d.innerHTML=`<h2>ગ્રાહક ${i}</h2>
+<label>પૂરું નામ *</label><input id="n${i}"><label>મોબાઈલ નંબર *</label><input id="m${i}" type="tel" maxlength="10">
+<label>જિલ્લો (ટપકું દબાવો)</label><select id="dist${i}"><option value="">-- જિલ્લો પસંદ કરો --</option>${Object.keys(tal).map(x=>`<option>${x}</option>`).join('')}</select>
+<label>તાલુકો (ટપકું દબાવો)</label><select id="tal${i}"><option value="">-- પહેલા જિલ્લો પસંદ કરો --</option></select>
+<label>ગામ</label><input id="v${i}"><label>સરનામું</label><input id="a${i}">
+<label>કેટલા kW સોલાર?</label><div class="opts" data-k="kw${i}">${['1 kW','2 kW','2.18 kW','3 kW','3.3 kW','5 kW','ખબર નથી'].map(x=>`<button type="button">${x}</button>`).join('')}</div>
+<label>માસિક લાઈટ બિલ</label><div class="opts" data-k="bill${i}">${['500 થી ઓછું','500-1000','1000-2000','2000 થી વધારે'].map(x=>`<button type="button">${x}</button>`).join('')}</div>
+<label>ડોક્યુમેન્ટ તૈયાર?</label><div class="opts" data-k="doc${i}"><button type="button">હા</button><button type="button">ના</button></div>`;
+document.getElementById('custs').appendChild(d);
+d.querySelector('#dist'+i).onchange=e=>{let t=d.querySelector('#tal'+i);t.innerHTML='<option value="">-- તાલુકો પસંદ કરો --</option>'+(tal[e.target.value]||[]).map(x=>`<option>${x}</option>`).join('')};}
+document.querySelectorAll('.opts[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel[g.dataset.k]=b.textContent}));
+function v(id){return document.getElementById(id).value.trim()}
+function build(){if(!v('rname')||v('rmob').length!=10){alert('લાવનારનું નામ અને 10 અંકનો નંબર ભરો');return null}
+for(let i=1;i<=3;i++)if(!v('n'+i)||v('m'+i).length!=10){alert('ગ્રાહક '+i+'નું નામ અને 10 અંકનો મોબાઈલ ભરો');return null}
+let m='🎁 સોલાર ઓફર ફોર્મ 🎁\nચેનલ: '+channel+'\n\nલાવનાર: '+v('rname')+'\nWhatsApp: '+v('rmob')+'\nગામ: '+v('rvil')+'\nસરનામું: '+v('radd');
+for(let i=1;i<=3;i++)m+='\n\n--- ગ્રાહક '+i+' ---\nનામ: '+v('n'+i)+'\nમોબાઈલ: '+v('m'+i)+'\nજિલ્લો: '+v('dist'+i)+'\nતાલુકો: '+v('tal'+i)+'\nગામ: '+v('v'+i)+'\nસરનામું: '+v('a'+i)+'\nસોલાર: '+(sel['kw'+i]||'-')+'\nલાઈટ બિલ: '+(sel['bill'+i]||'-')+'\nડોક્યુમેન્ટ: '+(sel['doc'+i]||'-');
+return m}
+function store(m){let a=JSON.parse(localStorage.getItem('korot')||'[]');a.push({channel,m,t:Date.now()});localStorage.setItem('korot',JSON.stringify(a));showSaved();return a.length}
+function showSaved(){let a=[];try{a=JSON.parse(localStorage.getItem('korot')||'[]')}catch(e){}document.getElementById('savedList').innerHTML='<h2>સચવાયેલા ફોર્મ: કુલ '+a.length+'</h2>'+a.map((x,i)=>'<p>'+(i+1)+'. '+x.channel+' - '+new Date(x.t).toLocaleString('gu-IN')+'</p>').join('')}
+function saveOnly(){let m=build();if(!m)return;let n=store(m);alert('✅ સેવ થઈ ગયું! કુલ '+n+' ફોર્મ સેવ થયા. હવે 2) WhatsApp દબાવો')}
+function send(){let m=build();if(!m)return;store(m);location.href='https://wa.me/918828158480?text='+encodeURIComponent(m)}
+showSaved();</script></body></html>
